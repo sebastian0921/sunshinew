@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sunshine</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="bg"></div>
+<div id="particles"></div>
+<div id="petals"></div>
+
+<main>
+
+<section id="intro" class="screen active">
+  <h1>For my <span>Sunshine</span></h1>
+
+  <div class="glass">
+    <p>This isn’t just a game.</p>
+    <p>It’s something I made for you.</p>
+    <p class="sig">❤️ your loser</p>
+  </div>
+
+  <button id="beginBtn">Begin</button>
+</section>
+
+<section id="game" class="screen">
+  <h2 id="progress"></h2>
+
+  <div id="board"></div>
+
+  <input id="guessInput" maxlength="5" placeholder="TYPE HERE">
+
+  <button id="guessBtn">Guess</button>
+  <button id="hintBtn">Hint</button>
+
+  <p id="hintText"></p>
+</section>
+
+<section id="message" class="screen">
+  <div class="glass">
+    <h2 id="wordTitle"></h2>
+    <p id="msgText"></p>
+  </div>
+
+  <button id="nextBtn">Continue</button>
+</section>
+
+<section id="final" class="screen">
+  <div class="glass">
+    <div id="typed"></div>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

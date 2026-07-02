@@ -1,0 +1,189 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Poppins, sans-serif;
+  background: #050010;
+  overflow: hidden;
+  color: white;
+}
+
+/* BACKGROUND */
+#bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,0,150,0.25), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(120,0,255,0.2), transparent 50%),
+    linear-gradient(180deg, #120018, #050008);
+}
+
+/* EFFECT LAYERS */
+#petals, #particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* PETALS */
+.petal {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  border-radius: 50%;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); }
+  to { transform: translateY(110vh); }
+}
+
+/* PARTICLES */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* SCREEN SYSTEM */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+
+.screen.active {
+  display: flex;
+  animation: fade 0.6s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* TITLE */
+h1 {
+  font-size: 64px;
+  font-family: "Great Vibes";
+}
+
+h1 span {
+  color: #ff4da6;
+}
+
+/* GLASS CARD */
+.glass {
+  background: rgba(255,255,255,0.06);
+  padding: 22px;
+  border-radius: 15px;
+  backdrop-filter: blur(12px);
+  max-width: 520px;
+  width: 92%;
+}
+
+/* BUTTONS */
+button {
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4da6;
+  color: white;
+  cursor: pointer;
+}
+
+/* INPUT */
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+  margin-top: 10px;
+  width: 200px;
+}
+
+/* ================= WORD GRID FIX ================= */
+
+#board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+  align-items: center;
+}
+
+.word-row {
+  display: grid;
+  grid-template-columns: repeat(5, 48px);
+  gap: 8px;
+}
+
+.word-row div {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid rgba(255,255,255,0.25);
+
+  font-size: 18px;
+  font-weight: 600;
+
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  background: rgba(255,255,255,0.03);
+}
+
+/* FINAL TEXT SAFE WRAP */
+#typed {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.8;
+}
+
+/* ================= HINT SYSTEM (FULL FIX) ================= */
+
+#hintText {
+  margin-top: 12px;
+  max-width: 420px;
+  text-align: center;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  color: rgba(255,255,255,0.85);
+  font-style: italic;
+
+  opacity: 0.9;
+
+  transition: all 0.3s ease;
+}
+
+/* glow after typing finishes */
+#hintText.show {
+  text-shadow: 0 0 12px rgba(255, 77, 166, 0.4);
+  transform: scale(1.02);
+}
